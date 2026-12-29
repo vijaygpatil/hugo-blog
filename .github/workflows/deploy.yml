@@ -24,7 +24,7 @@ jobs:
       run: hugo --minify
 
     - name: Prepare target directory on NAS
-      uses: appleboy/ssh-action@v1.0.0
+      uses: appleboy/ssh-action@v1.2.0
       with:
         host: ${{ secrets.SYNOLOGY_HOST }}
         username: ${{ secrets.SYNOLOGY_USERNAME }}
@@ -34,7 +34,7 @@ jobs:
           mkdir -p /volume2/web/blog
 
     - name: Copy built files to Synology
-      uses: appleboy/scp-action@v0.1.7
+      uses: appleboy/scp-action@v0.1.9
       with:
         host: ${{ secrets.SYNOLOGY_HOST }}
         username: ${{ secrets.SYNOLOGY_USERNAME }}
